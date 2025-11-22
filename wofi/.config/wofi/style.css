@@ -1,0 +1,127 @@
+@import '/home/seb/.cache/wal/colors-waybar.css';
+
+@define-color txt @color7;
+@define-color bg @color0;
+@define-color bg2 @color4;
+@define-color bginput @color9;
+@define-color accent @color11;
+@define-color highlight @color5;
+
+* {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Window */
+window {
+    margin: 0px;
+    padding: 10px;
+    border: 1px solid @accent;
+    border-radius: 10px;
+    background-color: @bg;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.4s ease-in-out both;
+}
+
+/* Slide In */
+@keyframes slideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: .8;
+        transform: translateY(0);
+    }
+}
+
+/* Inner Box */
+#inner-box {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: @bg;
+    border-radius: 8px;
+    animation: fadeIn 0.3s ease-in-out both;
+}
+
+/* Fade In */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: .8;
+    }
+}
+
+/* Outer Box */
+#outer-box {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    background-color: @bg;
+    border-radius: 8px;
+}
+
+/* Scroll */
+#scroll {
+    margin: 0px;
+    padding: 10px;
+    border: none;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: @highlight @bg2;
+}
+
+#scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+#scroll::-webkit-scrollbar-thumb {
+    background-color: @highlight;
+    border-radius: 5px;
+}
+
+/* Input */
+#input {
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid @accent;
+    color: @accent;
+    background-color: @bginput;
+    border-radius: 5px;
+    animation: fadeIn 0.3s ease-in-out both;
+    caret-color: @highlight;
+}
+
+/* Text */
+#text {
+    margin: 5px;
+    padding: 10px;
+    border: none;
+    color: @txt;
+    animation: fadeIn 0.3s ease-in-out both;
+}
+
+/* Selected Entry */
+#entry:selected {
+    background: @bg2;
+    border-radius: 5px;
+    font-weight: bold;
+    color: @txt;
+    transform: scale(1.02);
+    box-shadow: 0 0 5px @highlight;
+}
+
+#entry:selected #text {
+    color: @txt;
+}
+
+/* Hover Effect for Entries */
+#entry:hover {
+    background-color: @highlight;
+    color: @bg;
+    border-radius: 5px;
+}

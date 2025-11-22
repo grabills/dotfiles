@@ -1,0 +1,201 @@
+@import '/home/seb/.cache/wal/colors-waybar.css';
+
+/* Pywal-defined color variables */
+@define-color bg @background;
+@define-color fg @foreground;
+@define-color textcolor @cursor;
+
+* {
+  font-family: Source Code Pro, monospace;
+  font-size: 14px;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: none;
+  border-radius: 13px;
+  transition-property: background-color;
+  transition-duration: .5s;
+  opacity: .75;
+}
+
+button {
+  /* Use box-shadow instead of border so the text isn't offset */
+  box-shadow: inset 0 -3px transparent;
+  border: none;
+  border-radius: 0;
+}
+
+button:hover {
+  background: inherit;
+  box-shadow: inset 0 -3px @fg;
+}
+
+/* Apply Pywal colors for the modules */
+#pulseaudio:hover {
+  background-color: @surface2;
+}
+
+#workspaces button {
+  padding: 0 5px;
+  background-color: transparent;
+  color: @fg;
+  opacity: .2;
+}
+
+#workspaces button:hover {
+  background: transparent;
+}
+
+#workspaces button.focused {
+  background-color: @fg;
+}
+
+#workspaces button.urgent {
+  background-color: #eb4d4b;
+}
+
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio {
+  padding: 0 10px;
+}
+
+#pulseaudio {
+  color: @color6;
+}
+
+#network {
+  color: @color5;
+}
+
+#temperature {
+  color: @color4;
+}
+
+#battery {
+  color: @color3;
+}
+
+#clock {
+  color: @color1;
+}
+
+#window {
+  color: @color1;
+}
+
+.modules-right,
+.modules-left,
+.modules-center {
+  margin-top: 2px;
+  background-color: @bg;
+  border-radius: 15px;
+  border: 1px solid rgba(200,200,200,0.3);
+}
+.modules-right {
+  margin-top: 2px;
+  margin-right: 5px;
+  padding: 0 10px;
+  opacity: .75;
+  border: 1px solid rgba(200,200,200,0.3);
+}
+
+.modules-left {
+  margin-top: 2px;
+  margin-left: 5px;
+  padding: 0 20px;
+  opacity: .75;
+  border: 1px solid rgba(200,200,200,0.3);
+}
+
+.modules-center {
+  padding: 0 10px;
+  opacity: .75;
+}
+
+#battery.charging,
+#battery.plugged {
+  color: @color3;
+  opacity: .75;
+}
+
+/* Blinking animation for battery critical status */
+@keyframes blink {
+  to {
+    color: #000000;
+	opacity: .75;
+  }
+}
+
+#battery.critical:not(.charging) {
+  background-color: #f53c3c;
+  color: #ffffff;
+  animation-name: blink;
+  animation-duration: 0.5s;
+  animation-timing-function: steps(12);
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  opacity: .75;
+}
+
+label:focus {
+  background-color: #000000;
+  opacity: .75;
+
+}
+
+#pulseaudio.muted {
+  color: @text;
+  opacity: .75;
+}
+
+window#waybar.hidden {
+  opacity: 0;
+}
+
+#workspaces button.active {
+  font-weight: bold;
+  color: @fg;
+  opacity: .75;
+}
+
+#battery {
+  opacity: .75;
+}
+
+#custom-wallpaper,
+#network,
+#pulseaudio,
+#custom-backlight,
+#custom-exit {
+  background: @bg;
+  color: @cursor;
+  opacity: .75;
+}
+
+#cpu {
+  color: @color6;
+  opacity: .75;
+}
+#memory {
+  color: @color7;
+  opacity: .75;
+}
+
+#tray {
+  color: @color7;
+  opacity: .75;
+}
+
+#custom-exit {
+  color: @color7;
+  opacity: .75;
+}
